@@ -285,3 +285,39 @@ function updateCartBadge() {
         localStorage.removeItem('sd_cart_count');
     } catch (e) { }
 }
+
+// ===========================
+// Scroll-to-top Button
+// ===========================
+(function initScrollTop() {
+    const btn = document.createElement('button');
+    btn.id = 'scrollTopBtn';
+    btn.title = 'Back to top';
+    btn.innerHTML = '<i class="bi bi-chevron-up"></i>';
+    document.body.appendChild(btn);
+
+    window.addEventListener('scroll', function () {
+        if (window.scrollY > 320) {
+            btn.classList.add('visible');
+        } else {
+            btn.classList.remove('visible');
+        }
+    });
+
+    btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+}());
+
+// ===========================
+// Active Nav Link Highlighter
+// ===========================
+(function highlightActiveNav() {
+    const currentPage = window.location.pathname.split('/').pop().toLowerCase();
+    document.querySelectorAll('.sd-nav-link').forEach(function (link) {
+        const href = (link.getAttribute('href') || '').toLowerCase();
+        if (href && currentPage && href.includes(currentPage) && currentPage !== '') {
+            link.classList.add('active');
+        }
+    });
+}());

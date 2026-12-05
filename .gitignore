@@ -2,3 +2,7 @@
 bin/
 obj/
 *.csproj.user
+
+# Local database files
+App_Data/*.mdf
+App_Data/*.ldf
